@@ -592,10 +592,85 @@
     .footer-info { font-size: 12.5px; }
   }
 
+
+  /* ── DemoLab 시안 덧붙임 ── */
+  /* 머리글: 테두리 없이 시작, 내려가면 그때만 구분선 */
+  .site-header { border-bottom-color: transparent; background: var(--cream);
+    transition: border-color .2s cubic-bezier(.22,1,.36,1), box-shadow .2s cubic-bezier(.22,1,.36,1); }
+  .site-header.is-scrolled { border-bottom-color: var(--line-soft); box-shadow: 0 8px 20px -18px rgba(44,36,30,.5); }
+  .site-nav a { font-size: 14px; letter-spacing: .02em; }
+  /* 버튼 하나만: 짝 버튼(책 펼쳐 보기)·스크롤 표시 없앰 */
+  .hero-actions { margin-top: 22px; }
+  .yt-btn { transition: background-color .18s cubic-bezier(.22,1,.36,1); }
+  /* 책 칸: 머리 위 작은 영어 라벨 없이 제목부터 */
+  .books { padding-top: 40px; }
+  .section-title { letter-spacing: -.01em; text-indent: 0; }
+  /* 꾸밈 칩 대신 글자로 */
+  .book-status { padding: 0; border: 0 !important; background: none !important; border-radius: 0; font-size: 14px; }
+  .book-status::before { display: none; }
+  .book-kind { letter-spacing: .02em; text-indent: 0; font-size: 14px; }
+  .store, .store.is-pending { border: 0; background: none; padding: 0 2px; font-size: 14px; }
+  .stores li + li::before { content: "·"; margin-right: 6px; color: var(--faint); }
+  .buy-label { letter-spacing: .02em; text-indent: 0; font-size: 14px; }
+  .cover-note { border: 0; font-size: 13px; }
+  .section-eyebrow { display: none; }
+  @media (prefers-reduced-motion: reduce) { .site-header, .yt-btn { transition: none; } }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .book, .book:hover { transition: none; transform: none; }
   }
+
+  /* ── 확정판: 오늘의 추천 도서 · 분류 탭 · 에세이 칸 ── */
+  .pick { padding: 44px 0 6px; }
+  .pick-card {
+    display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center;
+    padding: 28px 22px 26px; background: var(--paper);
+    border: 1px solid rgba(44,36,30,.10); border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(60,42,28,.04), 0 26px 52px -36px rgba(60,42,28,.5);
+  }
+  .pick-card .book-cover { max-width: 250px; margin: 0 auto; }
+  .pick-info { text-align: center; }
+  .pick-label { margin: 0 0 12px; font-size: 14px; font-weight: 500; color: var(--apricot-deep); }
+  .pick-info .book-title { font-size: clamp(24px, 4.6vw, 32px); }
+  .pick-info .book-buy { border-top: 0; padding-top: 4px; align-items: center; }
+  @media (min-width: 880px) {
+    .pick { padding: 64px 0 10px; }
+    .pick-card { grid-template-columns: 300px 1fr; gap: 52px; padding: 40px 52px; }
+    .pick-card .book-cover { max-width: 300px; }
+    .pick-info { text-align: left; }
+    .pick-info .book-buy { align-items: flex-start; }
+    .pick-info .stores { justify-content: flex-start; }
+  }
+
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin: 0 0 30px; }
+  .tab {
+    appearance: none; border: 0; background: none; cursor: pointer;
+    padding: 8px 12px 9px; font: inherit; font-size: 15px; color: var(--ink-soft);
+    border-bottom: 2px solid transparent;
+    transition: color .18s cubic-bezier(.22,1,.36,1), border-color .18s cubic-bezier(.22,1,.36,1);
+  }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--apricot-deep); }
+  .book-status { color: #8A4B2A; margin: 14px 0 16px; }
+  .shelf-empty { text-align: center; color: var(--muted); font-size: 14.5px; }
+
+  .essays { padding: 54px 0 4px; }
+  .essay-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .essay-item { border-bottom: 1px solid var(--line); }
+  .essay-item a, .essay-item > div { display: block; padding: 16px 4px 17px; text-decoration: none; }
+  .essay-cat { font-size: 13px; color: var(--apricot-deep); margin-right: 8px; }
+  .essay-date { font-size: 13px; color: var(--muted); }
+  .essay-title { margin: 4px 0 0; font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.5; }
+  .essay-intro { margin: 4px 0 0; font-size: 14px; color: var(--ink-soft); }
+  .essay-item a:hover .essay-title { color: var(--apricot-deep); }
+  .essay-empty { margin: 0; padding: 26px 0; text-align: center; color: var(--muted); font-size: 14.5px; border-bottom: 1px solid var(--line); }
+  .more { margin-top: 20px; text-align: center; }
+  .more a { font-size: 15px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--apricot); padding-bottom: 2px; }
+  .more a:hover { color: var(--apricot-deep); }
+  .demo-flag { position: fixed; left: 10px; bottom: 10px; z-index: 50; padding: 3px 9px; background: #2C241E; color: #FBF5EB; font-size: 12px; border-radius: 4px; }
+  @media (min-width: 880px) { .essays { padding: 72px 0 8px; } }
+  @media (prefers-reduced-motion: reduce) { .tab { transition: none; } }
 </style>
 </head>
 <body>
@@ -611,6 +686,7 @@
     </a>
     <nav class="site-nav" aria-label="바로 가기">
       <a href="#books">책</a>
+      <a href="#essays">에세이</a>
       <a href="https://www.youtube.com/@siwolgaeul" target="_blank" rel="noopener noreferrer">유튜브</a>
       <a href="#contact">문의</a>
     </nav>
@@ -636,100 +712,37 @@
             </svg>
             <span>시월의 가을 유튜브</span>
           </a>
-          <a class="hero-scroll" href="#books">책 펼쳐 보기 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 책: 시집 → 동화 → 소설 -->
+  <!-- 오늘의 추천 도서: books.js 에서 pick:true 인 책 중 날마다 1권 -->
+  <section class="pick" id="pick" aria-labelledby="pick-label" hidden>
+    <div class="wrap"><div class="pick-card" data-pick></div></div>
+  </section>
+
+  <!-- 책: 분류 탭(책이 든 분류만 보임) + 책 칸 — 내용은 books.js -->
   <section class="books" id="books" aria-labelledby="books-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="section-eyebrow" lang="en">Books</p>
         <h2 class="section-title" id="books-title">시월의 가을 책</h2>
         <p class="section-sub">시집에서 동화, 소설로. 한 권씩 차분히 펼쳐 놓았습니다.</p>
       </header>
+      <div class="tabs" role="tablist" aria-label="책 분류" data-tabs></div>
+      <ol class="shelf" data-shelf></ol>
+    </div>
+  </section>
 
-      <ol class="shelf">
-
-        <!-- ① 시집 -->
-        <li class="book" id="book-poetry">
-          <div class="book-cover">
-            <img src="cover_poetry.jpg" width="1200" height="1702"
-                 alt="시집 《내일도 라디오는 켜 두고》 앞표지 — 노을 지는 창가에 놓인 나무 라디오와 머그잔">
-          </div>
-          <div class="book-info">
-            <p class="book-kind">시집</p>
-            <h3 class="book-title">내일도 라디오는 켜 두고</h3>
-            <p class="book-title-en" lang="en">Even Tomorrow, I'll Leave the Radio On</p>
-            <p class="book-author"><span class="role">지은이</span>김한</p>
-            <p class="book-meta">한영 대역 · 144쪽 · 13,000원</p>
-            <p class="book-status is-preparing">출간 준비 중 (ISBN 신청 예정)</p>
-            <!-- 살 수 있는 곳: 각 a.store 의 data-url 에 주소를 넣으면 링크가 열리고 '(준비 중)' 표시는 사라집니다. -->
-            <div class="book-buy" data-buy>
-              <span class="buy-label">살 수 있는 곳 <span class="buy-note">(준비 중)</span></span>
-              <ul class="stores">
-                <li><a class="store is-pending" data-store="교보문고" data-url="" aria-disabled="true" title="출간 후 열립니다">교보문고</a></li>
-                <li><a class="store is-pending" data-store="예스24" data-url="" aria-disabled="true" title="출간 후 열립니다">예스24</a></li>
-                <li><a class="store is-pending" data-store="알라딘" data-url="" aria-disabled="true" title="출간 후 열립니다">알라딘</a></li>
-                <li><a class="store is-pending" data-store="부크크" data-url="" aria-disabled="true" title="출간 후 열립니다">부크크</a></li>
-              </ul>
-            </div>
-          </div>
-        </li>
-
-        <!-- ② 동화 (표지: cover_children.jpg — 실제 표지가 나오면 이 파일만 바꾸면 됩니다) -->
-        <li class="book" id="book-children">
-          <div class="book-cover">
-            <span class="cover-note">표지 준비 중</span>
-            <img src="cover_children.jpg" width="1200" height="1700"
-                 alt="동화 《아빠는 늦게 와도》 임시 표지 — 노을 지는 언덕 위 작은 집의 불 켜진 창">
-          </div>
-          <div class="book-info">
-            <p class="book-kind">동화</p>
-            <h3 class="book-title">아빠는 늦게 와도</h3>
-            <p class="book-author"><span class="role">지은이</span>김한</p>
-            <p class="book-meta">그림책</p>
-            <p class="book-status is-upcoming">출간 예정</p>
-            <div class="book-buy" data-buy>
-              <span class="buy-label">살 수 있는 곳 <span class="buy-note">(준비 중)</span></span>
-              <ul class="stores">
-                <li><a class="store is-pending" data-store="교보문고" data-url="" aria-disabled="true" title="출간 후 열립니다">교보문고</a></li>
-                <li><a class="store is-pending" data-store="예스24" data-url="" aria-disabled="true" title="출간 후 열립니다">예스24</a></li>
-                <li><a class="store is-pending" data-store="알라딘" data-url="" aria-disabled="true" title="출간 후 열립니다">알라딘</a></li>
-                <li><a class="store is-pending" data-store="부크크" data-url="" aria-disabled="true" title="출간 후 열립니다">부크크</a></li>
-              </ul>
-            </div>
-          </div>
-        </li>
-
-        <!-- ③ 소설 (표지: cover_novel.jpg — 실제 표지가 나오면 이 파일만 바꾸면 됩니다) -->
-        <li class="book" id="book-novel">
-          <div class="book-cover">
-            <span class="cover-note">표지 준비 중</span>
-            <img src="cover_novel.jpg" width="1200" height="1700"
-                 alt="소설 《살아보니 세상은 넓었다》 임시 표지 — 저무는 해와 겹겹이 이어진 능선">
-          </div>
-          <div class="book-info">
-            <p class="book-kind">소설</p>
-            <h3 class="book-title">살아보니 세상은 넓었다</h3>
-            <p class="book-author"><span class="role">지은이</span>김한</p>
-            <p class="book-meta">7권 시리즈</p>
-            <p class="book-status is-upcoming">출간 예정</p>
-            <div class="book-buy" data-buy>
-              <span class="buy-label">살 수 있는 곳 <span class="buy-note">(준비 중)</span></span>
-              <ul class="stores">
-                <li><a class="store is-pending" data-store="교보문고" data-url="" aria-disabled="true" title="출간 후 열립니다">교보문고</a></li>
-                <li><a class="store is-pending" data-store="예스24" data-url="" aria-disabled="true" title="출간 후 열립니다">예스24</a></li>
-                <li><a class="store is-pending" data-store="알라딘" data-url="" aria-disabled="true" title="출간 후 열립니다">알라딘</a></li>
-                <li><a class="store is-pending" data-store="부크크" data-url="" aria-disabled="true" title="출간 후 열립니다">부크크</a></li>
-              </ul>
-            </div>
-          </div>
-        </li>
-
-      </ol>
+  <!-- 에세이: 첫 화면엔 최근 몇 편만, 전체는 essays.html — 내용은 essays.js -->
+  <section class="essays" id="essays" aria-labelledby="essays-title">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 class="section-title" id="essays-title">에세이</h2>
+        <p class="section-sub">노래가 되기 전의 글, 그리고 블로그에 적어 둔 글.</p>
+      </header>
+      <ul class="essay-list" data-essays></ul>
+      <p class="more"><a href="essays.html">에세이 전체 보기 →</a></p>
     </div>
   </section>
 
@@ -737,7 +750,6 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="contact-card">
-        <p class="section-eyebrow" lang="en">Contact</p>
         <h2 class="section-title" id="contact-title">문의</h2>
         <p class="contact-text">원고·출간·제휴 문의는 아래 메일로 보내 주세요.<br>한 통씩 읽고 천천히 답장드리겠습니다.</p>
         <a class="mail-btn" href="mailto:hhanhhan__@naver.com">
@@ -769,28 +781,85 @@
   </div>
 </footer>
 
+<script src="books.js"></script>
+<script src="essays.js"></script>
 <script>
-  // 매장 링크: 각 a.store 의 data-url 에 주소를 넣으면 그 칩이 링크로 활성화됩니다.
-  // 한 책에 링크가 하나라도 생기면 '(준비 중)' 글자는 자동으로 사라집니다.
   (function () {
-    document.querySelectorAll('[data-buy]').forEach(function (buy) {
-      var active = 0;
-      buy.querySelectorAll('a.store').forEach(function (a) {
-        var url = (a.getAttribute('data-url') || '').trim();
-        if (!url) return;
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.classList.remove('is-pending');
-        a.removeAttribute('aria-disabled');
-        a.removeAttribute('title');
-        active++;
-      });
-      if (active > 0) {
-        var note = buy.querySelector('.buy-note');
-        if (note) note.remove();
-      }
-    });
+    var hd = document.querySelector('.site-header');
+    var on = function () { hd.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', on, { passive: true }); on();
+  })();
+
+  (function () {
+    var KINDS = ['시', '동화', '소설'];          // 탭 순서 (책이 든 것만 보임)
+    var HOME_ESSAYS = 4;                        // 첫 화면 에세이 개수
+    var books = window.BOOKS || [], essays = (window.ESSAYS || []).slice();
+
+    // 미리보기 전용: 주소 끝에 ?demo=1 이면 '예시' 글로 칸 모양만 보여 줌 (실제 데이터 아님)
+    if (/[?&]demo=1/.test(location.search) && !essays.length) {
+      for (var i = 1; i <= 6; i++) essays.push({ cat: i % 3 ? '원문' : '블로그', date: '2026-12-' + (26 - i), title: '(예시) 에세이 제목 ' + i, intro: '(예시) 목록에 보일 짧은 소개 한 줄', url: '' });
+      var f = document.createElement('div'); f.className = 'demo-flag'; f.textContent = '예시 글로 칸만 보여 주는 화면'; document.body.appendChild(f);
+    }
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+    function storesHtml(b) {
+      var names = Object.keys(b.stores || {}), live = 0, li = names.map(function (n) {
+        var u = (b.stores[n] || '').trim();
+        if (u) { live++; return '<li><a class="store" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(n) + '</a></li>'; }
+        return '<li><a class="store is-pending" aria-disabled="true" title="출간 후 열립니다">' + esc(n) + '</a></li>';
+      }).join('');
+      if (!names.length) return '';
+      return '<div class="book-buy"><span class="buy-label">살 수 있는 곳' + (live ? '' : ' <span class="buy-note">(준비 중)</span>') + '</span><ul class="stores">' + li + '</ul></div>';
+    }
+    function coverHtml(b) {
+      return '<div class="book-cover">' + (b.note ? '<span class="cover-note">' + esc(b.note) + '</span>' : '') +
+        '<img src="' + esc(b.cover) + '" width="' + (b.w || 1200) + '" height="' + (b.h || 1700) + '" alt="' + esc(b.alt || b.title) + '" loading="lazy"></div>';
+    }
+    function infoHtml(b, tag) {
+      return '<p class="book-kind">' + esc(b.label || b.kind) + '</p>' +
+        '<' + tag + ' class="book-title">' + esc(b.title) + '</' + tag + '>' +
+        (b.en ? '<p class="book-title-en" lang="en">' + esc(b.en) + '</p>' : '') +
+        '<p class="book-author"><span class="role">지은이</span>' + esc(b.author) + '</p>' +
+        (b.meta ? '<p class="book-meta">' + esc(b.meta) + '</p>' : '') +
+        (b.status ? '<p class="book-status">' + esc(b.status) + '</p>' : '') + storesHtml(b);
+    }
+
+    // ① 오늘의 추천 도서
+    var picks = books.filter(function (b) { return b.pick; });
+    if (picks.length) {
+      var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+      var p = picks[day % picks.length];
+      document.querySelector('[data-pick]').innerHTML = coverHtml(p) +
+        '<div class="pick-info"><p class="pick-label" id="pick-label">오늘의 추천 도서</p>' + infoHtml(p, 'h2') + '</div>';
+      document.getElementById('pick').hidden = false;
+    }
+
+    // ② 분류 탭 + 책 칸
+    var tabs = ['전체'].concat(KINDS.filter(function (k) { return books.some(function (b) { return b.kind === k; }); }));
+    var tabBox = document.querySelector('[data-tabs]'), shelf = document.querySelector('[data-shelf]');
+    function show(k) {
+      tabBox.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.k === k)); });
+      var list = books.filter(function (b) { return k === '전체' || b.kind === k; });
+      shelf.innerHTML = list.map(function (b) { return '<li class="book" id="book-' + esc(b.id) + '">' + coverHtml(b) + '<div class="book-info">' + infoHtml(b, 'h3') + '</div></li>'; }).join('');
+    }
+    tabBox.innerHTML = tabs.map(function (k) { return '<button class="tab" type="button" role="tab" data-k="' + k + '">' + k + '</button>'; }).join('');
+    tabBox.addEventListener('click', function (e) { var t = e.target.closest('.tab'); if (t) show(t.dataset.k); });
+    if (tabs.length < 3) tabBox.hidden = true;   // 분류가 하나뿐이면 탭 숨김
+    show('전체');
+
+    // ③ 에세이 (최근 몇 편)
+    essays.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+    var box = document.querySelector('[data-essays]');
+    if (!essays.length) {
+      box.outerHTML = '<p class="essay-empty">글을 고르고 있어요. 곧 한 편씩 올려 둘게요.</p>';
+    } else {
+      box.innerHTML = essays.slice(0, HOME_ESSAYS).map(function (e) {
+        var inner = '<span class="essay-cat">' + esc(e.cat) + '</span><span class="essay-date">' + esc(e.date) + '</span>' +
+          '<p class="essay-title">' + esc(e.title) + '</p>' + (e.intro ? '<p class="essay-intro">' + esc(e.intro) + '</p>' : '');
+        return '<li class="essay-item">' + (e.url ? '<a href="' + esc(e.url) + '">' + inner + '</a>' : '<div>' + inner + '</div>') + '</li>';
+      }).join('');
+    }
   })();
 </script>
 

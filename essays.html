@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>에세이 — 시월의 가을</title>
+<meta name="theme-color" content="#F7F2EA">
+<link rel="icon" href="logo_round.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* 에세이 전체 목록 — 글은 essays.js 에 한 줄씩. 첫 화면(index.html)과 같은 색·글꼴 */
+  :root { --cream:#F7F2EA; --cream-deep:#F2EADD; --paper:#FDFAF5; --ink:#2C241E; --ink-soft:#5C4E44; --muted:#6E6055; --faint:#8A7A6B; --apricot:#D98E62; --apricot-deep:#A8613D; --line:rgba(44,36,30,.12); --line-soft:rgba(44,36,30,.08);
+    --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+    --sans:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --latin-serif:Georgia,"Times New Roman","Noto Serif KR",serif; }
+  *,*::before,*::after { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.72; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--apricot-deep); outline-offset:3px; border-radius:3px; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 22px; }
+  @media (min-width:760px) { .wrap { padding:0 40px; } }
+
+  .site-header { position:sticky; top:0; z-index:20; background:var(--cream); border-bottom:1px solid transparent; transition:border-color .2s cubic-bezier(.22,1,.36,1), box-shadow .2s cubic-bezier(.22,1,.36,1); }
+  .site-header.is-scrolled { border-bottom-color:var(--line-soft); box-shadow:0 8px 20px -18px rgba(44,36,30,.5); }
+  .header-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:58px; max-width:1120px; }
+  .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; white-space:nowrap; }
+  .brand-logo { width:34px; height:34px; border-radius:50%; object-fit:cover; box-shadow:0 2px 7px -2px rgba(60,42,28,.35); }
+  .brand-text { display:inline-flex; flex-direction:column; line-height:1.08; }
+  .brand-kr { font-family:var(--serif); font-weight:700; font-size:17px; letter-spacing:.12em; }
+  .brand-en { margin-top:4px; font-family:var(--latin-serif); font-style:italic; font-size:10.5px; color:var(--muted); letter-spacing:.03em; }
+  .back { font-size:14px; color:var(--ink-soft); text-decoration:none; }
+  .back:hover { color:var(--ink); }
+  @media (min-width:760px) { .header-inner { min-height:72px; } .brand-logo { width:42px; height:42px; } .brand-kr { font-size:21px; } .brand-en { font-size:12.5px; } }
+
+  h1 { margin:40px 0 6px; text-align:center; font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.4vw,36px); letter-spacing:-.01em; }
+  .sub { margin:0 0 26px; text-align:center; color:var(--ink-soft); font-size:14.5px; }
+  .search { display:block; width:100%; padding:12px 14px; font:inherit; font-size:15px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:6px; }
+  .search::placeholder { color:var(--faint); }
+  .cats { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 6px; margin:16px 0 22px; }
+  .cat { appearance:none; border:0; background:none; cursor:pointer; padding:7px 11px 8px; font:inherit; font-size:15px; color:var(--ink-soft); border-bottom:2px solid transparent; transition:color .18s cubic-bezier(.22,1,.36,1), border-color .18s cubic-bezier(.22,1,.36,1); }
+  .cat:hover { color:var(--ink); }
+  .cat[aria-pressed="true"] { color:var(--ink); font-weight:500; border-bottom-color:var(--apricot-deep); }
+  .count { margin:0 0 8px; font-size:13px; color:var(--muted); }
+  .essay-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .essay-item { border-bottom:1px solid var(--line); }
+  .essay-item a, .essay-item > div { display:block; padding:16px 4px 17px; text-decoration:none; }
+  .essay-cat { font-size:13px; color:var(--apricot-deep); margin-right:8px; }
+  .essay-date { font-size:13px; color:var(--muted); }
+  .essay-title { margin:4px 0 0; font-family:var(--serif); font-weight:600; font-size:18px; line-height:1.5; }
+  .essay-intro { margin:4px 0 0; font-size:14px; color:var(--ink-soft); }
+  .essay-item a:hover .essay-title { color:var(--apricot-deep); }
+  .empty { padding:30px 0; text-align:center; color:var(--muted); font-size:14.5px; border-bottom:1px solid var(--line); }
+  .pager { margin:22px 0 0; text-align:center; }
+  .pager button { appearance:none; cursor:pointer; padding:10px 22px; font:inherit; font-size:14.5px; color:var(--ink); background:none; border:1px solid rgba(44,36,30,.26); border-radius:6px; }
+  .pager button:hover { background:var(--ink); color:var(--cream); }
+  .site-footer { margin-top:60px; padding:28px 0 36px; background:var(--cream-deep); border-top:1px solid rgba(44,36,30,.10); text-align:center; font-size:12px; color:var(--muted); }
+  .demo-flag { position:fixed; left:10px; bottom:10px; z-index:50; padding:3px 9px; background:#2C241E; color:#FBF5EB; font-size:12px; border-radius:4px; }
+  @media (prefers-reduced-motion: reduce) { .site-header, .cat { transition:none; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="시월의 가을 첫 화면으로">
+      <img class="brand-logo" src="logo_round.jpg" alt="" width="42" height="42">
+      <span class="brand-text"><span class="brand-kr">시월의 가을</span><span class="brand-en" lang="en">Siwolui Gaeul</span></span>
+    </a>
+    <a class="back" href="index.html">← 첫 화면</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>에세이</h1>
+  <p class="sub">노래가 되기 전의 글, 그리고 블로그에 적어 둔 글.</p>
+  <label class="sr-only" for="q" style="position:absolute;left:-9999px">글 찾기</label>
+  <input class="search" id="q" type="search" placeholder="제목이나 낱말로 찾기" autocomplete="off">
+  <div class="cats" data-cats></div>
+  <p class="count" data-count></p>
+  <ul class="essay-list" data-list></ul>
+  <div class="pager" data-pager hidden><button type="button">더 보기</button></div>
+</main>
+
+<footer class="site-footer">© 시월의 가을</footer>
+
+<script src="essays.js"></script>
+<script>
+  (function () {
+    var hd = document.querySelector('.site-header');
+    var on = function () { hd.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', on, { passive: true }); on();
+  })();
+
+  (function () {
+    var PAGE = 30;                               // 한 번에 보일 글 수 ('더 보기'로 이어 보기)
+    var all = (window.ESSAYS || []).slice();
+    if (/[?&]demo=1/.test(location.search) && !all.length) {   // 미리보기 전용 예시 (실제 데이터 아님)
+      for (var i = 1; i <= 8; i++) all.push({ cat: ['원문', '요약', '블로그'][i % 3], date: '2026-12-' + (26 - i), title: '(예시) 에세이 제목 ' + i, intro: '(예시) 목록에 보일 짧은 소개 한 줄', url: '' });
+      var f = document.createElement('div'); f.className = 'demo-flag'; f.textContent = '예시 글로 칸만 보여 주는 화면'; document.body.appendChild(f);
+    }
+    all.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    var cats = ['전체'];
+    all.forEach(function (e) { if (e.cat && cats.indexOf(e.cat) < 0) cats.push(e.cat); });
+    var cur = '전체', q = '', shown = PAGE;
+    var catBox = document.querySelector('[data-cats]'), list = document.querySelector('[data-list]'),
+        count = document.querySelector('[data-count]'), pager = document.querySelector('[data-pager]'), input = document.getElementById('q');
+
+    catBox.innerHTML = cats.map(function (c) { return '<button class="cat" type="button" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+    if (cats.length < 3) catBox.hidden = true;
+
+    function render() {
+      catBox.querySelectorAll('.cat').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.c === cur)); });
+      var words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var hit = all.filter(function (e) {
+        if (cur !== '전체' && e.cat !== cur) return false;
+        var t = ((e.title || '') + ' ' + (e.intro || '') + ' ' + (e.cat || '')).toLowerCase();
+        return words.every(function (w) { return t.indexOf(w) >= 0; });
+      });
+      if (!all.length) { list.innerHTML = ''; count.textContent = ''; list.insertAdjacentHTML('beforeend', '<li class="empty">글을 고르고 있어요. 곧 한 편씩 올려 둘게요.</li>'); pager.hidden = true; return; }
+      count.textContent = hit.length + '편';
+      list.innerHTML = hit.length ? hit.slice(0, shown).map(function (e) {
+        var inner = '<span class="essay-cat">' + esc(e.cat) + '</span><span class="essay-date">' + esc(e.date) + '</span>' +
+          '<p class="essay-title">' + esc(e.title) + '</p>' + (e.intro ? '<p class="essay-intro">' + esc(e.intro) + '</p>' : '');
+        return '<li class="essay-item">' + (e.url ? '<a href="' + esc(e.url) + '">' + inner + '</a>' : '<div>' + inner + '</div>') + '</li>';
+      }).join('') : '<li class="empty">찾는 글이 없어요.</li>';
+      pager.hidden = hit.length <= shown;
+    }
+    catBox.addEventListener('click', function (e) { var b = e.target.closest('.cat'); if (b) { cur = b.dataset.c; shown = PAGE; render(); } });
+    input.addEventListener('input', function () { q = input.value; shown = PAGE; render(); });
+    pager.querySelector('button').addEventListener('click', function () { shown += PAGE; render(); });
+    render();
+  })();
+</script>
+</body>
+</html>
